@@ -33,3 +33,51 @@ if (contactForm && feedback) {
     contactForm.reset();
   });
 }
+// Appointment Booking System
+
+const appointmentForm = document.querySelector('#appointmentForm');
+
+if (appointmentForm) {
+
+    const appointmentDate = document.querySelector('#appointmentDate');
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    appointmentDate.min = `${year}-${month}-${day}`;
+
+    appointmentForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const selectedDate = appointmentDate.value;
+        const selectedDay = Number(selectedDate.split('-')[2]);
+
+        const visitorName = document.querySelector('#appointmentName').value;
+
+        const selectedTime = document.querySelector('#appointmentTime').value;
+
+        const feedback = document.querySelector('#appointmentFeedback');
+
+        if (selectedDay < 1 || selectedDay > 15) {
+
+            feedback.textContent =
+                'عذراً، الحجز متاح من اليوم الأول إلى اليوم الخامس عشر فقط.';
+
+            feedback.style.color = 'red';
+
+            return;
+        }
+
+        feedback.textContent =
+            `تم تسجيل طلب الحجز بنجاح، شكراً ${visitorName}.`;
+
+        feedback.style.color = 'green';
+
+        appointmentForm.reset();
+
+    });
+}
